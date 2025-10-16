@@ -8,14 +8,23 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var store = DataLog()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack {
+                NavigationLink("Log Data For Today") {
+                    TodayView();
+                }
+                NavigationLink("View History") {
+                    HistoryView();
+                }
+                NavigationLink("View Analytics") {
+                    ViewAnalyticsView();
+                }
+            }
         }
-        .padding()
+        .environmentObject(store)
     }
 }
 
